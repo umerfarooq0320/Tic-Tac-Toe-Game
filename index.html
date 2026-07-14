@@ -5,32 +5,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tic Tac Toe</title>
-    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
-<body>
-    <h1>Tic Tac Toe</h1>
+<body class="bg-gray-100 min-h-screen flex flex-col justify-between items-center py-8 font-sans">
     
-    <main>
-        <div class="container">
-        <div class="game">
-            <button class="box"></button>
-            <button class="box"></button>
-            <button class="box"></button>
-            <button class="box"></button>
-            <button class="box"></button>
-            <button class="box"></button>
-            <button class="box"></button>
-            <button class="box"></button>
-            <button class="box"></button>
-        </div>
-        </div>
-       <div class="buttons">
-    <button id="new-btn">New Game</button>
-    <button id="reset-btn">Reset Game</button>
-</div>
+    <header>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 tracking-wide drop-shadow-md">
+            Tic Tac Toe
+        </h1>
+    </header>
 
+    <main class="flex flex-col items-center gap-8 my-auto">
+        <div class="p-4 bg-white rounded-2xl shadow-xl border border-gray-200">
+            <div class="grid grid-cols-3 gap-3 w-[70vw] h-[70vw] max-w-[360px] max-h-[360px]">
+                <button class="box w-full h-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-5xl font-bold rounded-xl shadow-md transition-all duration-150 focus:outline-none"></button>
+                <button class="box w-full h-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-5xl font-bold rounded-xl shadow-md transition-all duration-150 focus:outline-none"></button>
+                <button class="box w-full h-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-5xl font-bold rounded-xl shadow-md transition-all duration-150 focus:outline-none"></button>
+                <button class="box w-full h-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-5xl font-bold rounded-xl shadow-md transition-all duration-150 focus:outline-none"></button>
+                <button class="box w-full h-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-5xl font-bold rounded-xl shadow-md transition-all duration-150 focus:outline-none"></button>
+                <button class="box w-full h-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-5xl font-bold rounded-xl shadow-md transition-all duration-150 focus:outline-none"></button>
+                <button class="box w-full h-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-5xl font-bold rounded-xl shadow-md transition-all duration-150 focus:outline-none"></button>
+                <button class="box w-full h-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-5xl font-bold rounded-xl shadow-md transition-all duration-150 focus:outline-none"></button>
+                <button class="box w-full h-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-5xl font-bold rounded-xl shadow-md transition-all duration-150 focus:outline-none"></button>
+            </div>
+        </div>
+
+        <div class="flex gap-4">
+            <button id="new-btn" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-semibold text-lg rounded-xl shadow-lg transition-all duration-150 cursor-pointer">
+                New Game
+            </button>
+            <button id="reset-btn" class="px-6 py-3 bg-rose-500 hover:bg-rose-600 active:scale-95 text-white font-semibold text-lg rounded-xl shadow-lg transition-all duration-150 cursor-pointer">
+                Reset Game
+            </button>
+        </div>
     </main>
+
+    <footer class="text-sm text-gray-500 mt-4">
+        Created with Tailwind CSS & JavaScript
+    </footer>
+
     <script src="script.js"></script>
 </body>
 
