@@ -38,24 +38,15 @@ boxes.forEach((box) => {
 });
 
 const checkWinner = () => {
-    for (let pattern of winPatterns) {
-        let pos1Val = boxes[pattern[0]].innerText;
-        let pos2Val = boxes[pattern[1]].innerText;
-        let pos3Val = boxes[pattern[2]].innerText;
+for (let pattern of winPatterns) {
+let pos1Val = boxes[pattern[0]].innerText;
+let pos2Val = boxes[pattern[1]].innerText;
+let pos3Val = boxes[pattern[2]].innerText;
+if ( pos1Val !== "" && pos1Val === pos2Val && pos2Val === pos3Val ) { 
+    
+setTimeout(() => { alert(`Player ${pos1Val} wins!`); }, 100); return; } }};
 
-        if (
-            pos1Val !== "" &&
-            pos1Val === pos2Val &&
-            pos2Val === pos3Val
-        ) {
-            // Slight delay so the user can see the winning symbol render before the alert blocks the screen
-            setTimeout(() => {
-                alert(`Player ${pos1Val} wins!`);
-            }, 100);
-            return;
-        }
-    }
-};
+
 
 const resetGame = () => {
     turn0 = true;
