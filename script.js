@@ -23,7 +23,6 @@ boxes.forEach((box) => {
 
         if (turn0) {
             box.innerText = "O";
-            // Optional style variation for O vs X
             box.classList.add("text-yellow-300"); 
             turn0 = false;
         } else {
@@ -32,21 +31,45 @@ boxes.forEach((box) => {
             turn0 = true;
         }
 
-        box.disabled = true;
-        checkWinner();
+       box.disabled = true;
+
+const winner = checkWinner();
+
+if (!winner) {
+    checkDraw();
+}
     });
 });
 
 const checkWinner = () => {
-for (let pattern of winPatterns) {
-let pos1Val = boxes[pattern[0]].innerText;
-let pos2Val = boxes[pattern[1]].innerText;
-let pos3Val = boxes[pattern[2]].innerText;
-if ( pos1Val !== "" && pos1Val === pos2Val && pos2Val === pos3Val ) { 
-    
-setTimeout(() => { alert(`Player ${pos1Val} wins!`); }, 100); return; } }};
+    for (let pattern of winPatterns) {
+        let pos1Val = boxes[pattern[0]].innerText;
+        let pos2Val = boxes[pattern[1]].innerText;
+        let pos3Val = boxes[pattern[2]].innerText;
 
+        if (
+            pos1Val !== "" &&
+            pos1Val === pos2Val &&
+            pos2Val === pos3Val
+        ) {
+            setTimeout(() => {
+                alert(`Player ${pos1Val} wins!`);
+            }, 100);
 
+            return true;
+        }
+    }
+
+    return false;
+};
+
+const checkDraw = () => {
+    if (Array.from(boxes).every(box => box.innerText !== "")) {
+        setTimeout(() => {
+            alert("It's a draw!");
+        }, 100);
+    }
+};
 
 const resetGame = () => {
     turn0 = true;
